@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<title>Agentic GIS — SPAR Workflow with LLM + ArcGIS</title>
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<style>
+  :root{ --ink:#0d1b2a; --line:#1a2a3a; }
+  html,body{ margin:0; background:#fff; font-family:Segoe UI, Inter, Arial; color:var(--ink); }
+  .titlebar{
+    margin:0;
+    padding:10px 10px 6px;
+    border-bottom:1px solid #e8edf5;
+    font-size:20px;
+    font-weight:800;
+    text-align:center;
+  }
+  svg{ display:block; width:100%; height:auto; }
+  .box{ fill:#fff; stroke:var(--line); stroke-width:1.4; rx:12 }
+  .text{ font-size:12px; fill:var(--ink); font-weight:600 }
+  .band{ fill:#f8fafc; stroke:#dbe2ee; stroke-width:1 }
+  .tag{ fill:#eef2ff; stroke:#c7d2fe; stroke-width:1; rx:7 }
+  .tagText{ fill:#1e293b; font-size:11px; font-weight:700 }
+  .iDot{ fill:#fff; stroke:var(--line); stroke-width:1 }
+  .iLabel{ font-size:8px; fill:#0f172a; font-weight:800 }
+</style>
+</head>
+<body>
+<h1 class="titlebar">Agentic GIS — SPAR Workflow with LLM + ArcGIS</h1>
+
+<svg viewBox="0 0 1400 900">
+  <rect x="20" y="40" width="1360" height="120" class="band" />
+  <rect x="20" y="170" width="1360" height="180" class="band" />
+  <rect x="20" y="360" width="1360" height="170" class="band" />
+  <rect x="20" y="540" width="1360" height="170" class="band" />
+
+  <rect x="28" y="55" width="90" height="26" class="tag" />
+  <text x="73" y="74" class="tagText" text-anchor="middle">SENSE</text>
+
+  <rect x="28" y="185" width="90" height="26" class="tag" />
+  <text x="73" y="204" class="tagText" text-anchor="middle">PLAN</text>
+
+  <rect x="28" y="375" width="90" height="26" class="tag" />
+  <text x="73" y="394" class="tagText" text-anchor="middle">ACT</text>
+
+  <rect x="28" y="555" width="90" height="26" class="tag" />
+  <text x="73" y="574" class="tagText" text-anchor="middle">REFLECT</text>
+
+  <rect x="520" y="60" width="360" height="60" class="box" />
+  <text x="700" y="90" class="text" text-anchor="middle">User Query or Workflow Selection</text>
+
+  <rect x="480" y="135" width="440" height="70" class="box" />
+  <text x="700" y="167" class="text" text-anchor="middle">LLM Orchestrator (Planner)</text>
+  <text x="700" y="185" class="text" text-anchor="middle">FastAPI Service Layer with LangChain / LangGraph</text>
+
+  <rect x="80" y="210" width="380" height="120" class="box" />
+  <text x="270" y="245" class="text" text-anchor="middle">Retrieval-Augmented Generation (RAG)</text>
+  <text x="270" y="265" class="text" text-anchor="middle">Policies, By-laws, Standard Operating Procedures</text>
+  <text x="270" y="285" class="text" text-anchor="middle">Vector Database, Document Embeddings</text>
+
+  <rect x="510" y="210" width="380" height="120" class="box" />
+  <text x="700" y="245" class="text" text-anchor="middle">ArcGIS Knowledge Graph</text>
+  <text x="700" y="265" class="text" text-anchor="middle">openCypher Entities, Relationships</text>
+  <text x="700" y="285" class="text" text-anchor="middle">Parcels, Zoning, Permits, Constraints</text>
+
+  <rect x="940" y="210" width="380" height="120" class="box" />
+  <text x="1130" y="245" class="text" text-anchor="middle">GIS Agent (Agentic AI Layer)</text>
+  <text x="1130" y="265" class="text" text-anchor="middle">Plans Geoprocessing Tasks</text>
+  <text x="1130" y="285" class="text" text-anchor="middle">Validates Spatial Results</text>
+
+  <rect x="330" y="380" width="740" height="110" class="box" />
+  <text x="700" y="415" class="text" text-anchor="middle">ArcGIS Geoprocessing Execution Layer</text>
+  <text x="700" y="435" class="text" text-anchor="middle">ArcGIS Pro GP Tools, ArcPy, GPServer (REST)</text>
+  <text x="700" y="455" class="text" text-anchor="middle">ArcGIS API for Python, Spatial Analysis</text>
+
+  <rect x="520" y="560" width="360" height="90" class="box" />
+  <text x="700" y="595" class="text" text-anchor="middle">Output / Result</text>
+  <text x="700" y="615" class="text" text-anchor="middle">Detailed Compliance Summary</text>
+  <text x="700" y="635" class="text" text-anchor="middle">Published Map Layer and Structured Report</text>
+
+  <rect x="520" y="670" width="360" height="90" class="box" />
+  <text x="700" y="705" class="text" text-anchor="middle">Reflect — Write-Back and Learning</text>
+  <text x="700" y="725" class="text" text-anchor="middle">KG Versions, Evidence Links, Embeddings</text>
+  <text x="700" y="745" class="text" text-anchor="middle">Full Audit Records and Traceability</text>
+
+  <defs>
+    <marker id="arrow" markerWidth="10" markerHeight="10" refX="5" refY="3" orient="auto">
+      <path d="M0,0 L0,6 L9,3 z" fill="#1a2a3a" />
+    </marker>
+  </defs>
+
+  <line x1="700" y1="120" x2="700" y2="135" stroke="#1a2a3a" stroke-width="2" marker-end="url(#arrow)"/>
+  <line x1="700" y1="205" x2="700" y2="210" stroke="#1a2a3a" stroke-width="2" marker-end="url(#arrow)"/>
+
+  <line x1="480" y1="165" x2="270" y2="210" stroke="#1a2a3a" stroke-width="2" marker-end="url(#arrow)"/>
+  <line x1="920" y1="165" x2="1130" y2="210" stroke="#1a2a3a" stroke-width="2" marker-end="url(#arrow)"/>
+
+  <line x1="270" y1="330" x2="700" y2="380" stroke="#1a2a3a" stroke-width="2" marker-end="url(#arrow)"/>
+  <line x1="1130" y1="330" x2="700" y2="380" stroke="#1a2a3a" stroke-width="2" marker-end="url(#arrow)"/>
+
+  <line x1="700" y1="490" x2="700" y2="560" stroke="#1a2a3a" stroke-width="2" marker-end="url(#arrow)"/>
+  <line x1="700" y1="650" x2="700" y2="670" stroke="#1a2a3a" stroke-width="2" marker-end="url(#arrow)"/>
+
+  <circle class="iDot" cx="410" cy="90" r="8"></circle>
+  <text x="410" y="93" class="iLabel" text-anchor="middle">S</text>
+
+  <circle class="iDot" cx="990" cy="155" r="8"></circle>
+  <text x="990" y="158" class="iLabel" text-anchor="middle">P</text>
+
+  <circle class="iDot" cx="1040" cy="415" r="8"></circle>
+  <text x="1040" y="418" class="iLabel" text-anchor="middle">A</text>
+
+  <circle class="iDot" cx="1000" cy="705" r="8"></circle>
+  <text x="1000" y="708" class="iLabel" text-anchor="middle">R</text>
+
+</svg>
+</body>
+</html>
